@@ -1,4 +1,4 @@
-from stitch_sewing_tracking_inventory_and_clothing_hub.database import Database, SCHEMA_VERSION
+from stitch_sewing_tracking_inventory_and_clothing_hub.database import SCHEMA_VERSION, Database
 
 
 def test_database_migrates_and_enforces_foreign_keys():

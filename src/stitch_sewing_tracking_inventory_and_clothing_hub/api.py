@@ -5,8 +5,9 @@ import hmac
 import json
 import logging
 import re
+from collections.abc import Callable
 from io import BytesIO
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import parse_qs
 
 from .errors import ConflictError, NotFoundError, ValidationError

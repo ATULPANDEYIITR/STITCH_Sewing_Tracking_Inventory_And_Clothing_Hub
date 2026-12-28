@@ -5,7 +5,11 @@ from .errors import ConflictError, NotFoundError, StitchError, ValidationError
 from .service import ProjectService
 
 __all__ = [
-    "Database", "ProjectService", "StitchError", "ValidationError",
-    "NotFoundError", "ConflictError",
+    "ConflictError",
+    "Database",
+    "NotFoundError",
+    "ProjectService",
+    "StitchError",
+    "ValidationError",
 ]
 __version__ = "0.2.0"

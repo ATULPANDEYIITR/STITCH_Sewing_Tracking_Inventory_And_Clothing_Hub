@@ -17,12 +17,14 @@ def backup_database(source: str | Path, destination: str | Path) -> Path:
     destination_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = destination_path.with_suffix(destination_path.suffix + ".tmp")
     try:
-        with sqlite3.connect(f"file:{source_path.as_posix()}?mode=ro", uri=True) as source_db:
-            with sqlite3.connect(temporary_path) as backup_db:
-                source_db.backup(backup_db)
-                result = backup_db.execute("PRAGMA integrity_check").fetchone()
-                if not result or result[0] != "ok":
-                    raise sqlite3.DatabaseError("backup integrity check failed")
+        with (
+            sqlite3.connect(f"file:{source_path.as_posix()}?mode=ro", uri=True) as source_db,
+            sqlite3.connect(temporary_path) as backup_db,
+        ):
+            source_db.backup(backup_db)
+            result = backup_db.execute("PRAGMA integrity_check").fetchone()
+            if not result or result[0] != "ok":
+                raise sqlite3.DatabaseError("backup integrity check failed")
         os.replace(temporary_path, destination_path)
     finally:
         if temporary_path.exists():

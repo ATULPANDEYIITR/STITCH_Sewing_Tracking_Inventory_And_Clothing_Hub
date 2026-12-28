@@ -6,9 +6,9 @@ import math
 import re
 import sqlite3
 from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-from uuid import uuid4
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any
+from uuid import uuid4
 
 from .database import Database
 from .errors import ConflictError, NotFoundError, ValidationError
@@ -65,7 +65,7 @@ def _money_cents(value: Any, field: str) -> int:
         raise ValidationError(f"{field} must be a non-negative amount") from exc
     if not amount.is_finite() or amount < 0:
         raise ValidationError(f"{field} must be a non-negative amount")
-    return int((amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) * 100))
+    return int(amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) * 100)
 
 
 def _money_value(cents: int) -> str:
@@ -84,7 +84,7 @@ class ProjectService:
     """Business service backed by SQLite; the default database is in-memory.
 
     Passing a filesystem path makes records durable across process restarts.
-    The generic \`\`create/get/list\`\` methods remain for compatibility with the
+    The generic create/get/list methods remain for compatibility with the
     original scaffold while domain-specific methods provide validated flows.
     """
 

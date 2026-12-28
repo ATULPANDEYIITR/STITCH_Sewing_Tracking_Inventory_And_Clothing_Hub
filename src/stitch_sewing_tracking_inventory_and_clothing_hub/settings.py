@@ -14,7 +14,7 @@ class Settings:
     max_request_bytes: int = 65536
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         raw_port = os.getenv("STITCH_PORT", "8000")
         try:
             port = int(raw_port)
