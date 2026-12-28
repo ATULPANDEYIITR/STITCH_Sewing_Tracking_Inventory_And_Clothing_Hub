@@ -1,0 +1,24 @@
+services:
+  stitch-api:
+    build: .
+    image: stitch-sewing-hub:local
+    restart: unless-stopped
+    environment:
+      STITCH_API_KEY: ${STITCH_API_KEY:?Set STITCH_API_KEY in your environment}
+      STITCH_DATABASE_PATH: /data/stitch.sqlite3
+      STITCH_HOST: 0.0.0.0
+      STITCH_PORT: 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - stitch-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  stitch-data:
