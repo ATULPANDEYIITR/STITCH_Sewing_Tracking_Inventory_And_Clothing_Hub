@@ -1,4 +1,5 @@
 ﻿"""Automated tests for STITCH_Sewing_Tracking_Inventory_And_Clothing_Hub."""
+
 from stitch_sewing_tracking_inventory_and_clothing_hub.service import ProjectService
 
 def test_service_creates_and_retrieves_records():
