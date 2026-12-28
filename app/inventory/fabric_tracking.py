@@ -1,19 +1,25 @@
-﻿"""fabric_tracking module for STITCH_Sewing_Tracking_Inventory_And_Clothing_Hub.
-
-Project purpose: Enables households and independent tailors to record clothing measurements, alteration requests, fabric usage and garment repair history.
-
-This module is an extension point for the domain capability represented by
-its filename. Keep business rules here and expose stable functions to the
-service layer. Validate inputs at module boundaries.
-"""
+"""Compatibility facade for fabric inventory and stock movement workflows."""
 from __future__ import annotations
 
-def validate_payload(payload: dict) -> dict:
-    """Return a defensive copy of a non-empty mapping."""
+from typing import Any
+
+from stitch_sewing_tracking_inventory_and_clothing_hub.service import ProjectService
+
+
+def create_inventory_item(service: ProjectService, sku: str, name: str, unit: str, **kwargs: Any) -> dict[str, Any]:
+    return service.create_inventory_item(sku, name, unit, **kwargs)
+
+
+def adjust_inventory(service: ProjectService, item_id: str, quantity_delta: Any,
+                     reason: str, **kwargs: Any) -> dict[str, Any]:
+    return service.adjust_inventory(item_id, quantity_delta, reason, **kwargs)
+
+
+def validate_payload(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict) or not payload:
         raise ValueError("payload must be a non-empty dictionary")
     return dict(payload)
 
-def health_check() -> dict:
-    """Return a minimal status response."""
-    return {"module": "fabric_tracking", "status": "ok"}
+
+def health_check() -> dict[str, str]:
+    return {"module": "fabric_tracking", "status": "ok", "implementation": "ProjectService"}
